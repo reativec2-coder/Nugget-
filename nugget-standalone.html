@@ -174,7 +174,8 @@ input{background:rgba(0,0,0,.18);color:var(--ink);border:1px solid var(--line);b
 .inbox .st{white-space:nowrap;color:var(--muted);font-size:13px}.inbox .st.open{color:var(--gold2);font-weight:700}
 .inbox>div{display:flex;flex-direction:column;gap:10px}
 .btn.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--on-gold)}
-.rbar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:flex;gap:6px;align-items:center;background:var(--surface);border:2px solid var(--gold);border-radius:999px;padding:6px 12px;color:var(--muted)}
+.rbar input{width:150px;min-height:40px;padding:6px 12px;font-size:20px}
+.rbar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;max-width:96vw;display:flex;gap:6px;align-items:center;background:var(--surface);border:2px solid var(--gold);border-radius:999px;padding:6px 12px;color:var(--muted)}
 .rbar button{background:none;border:0;font-size:28px;padding:4px;cursor:pointer}
 .fr{background:var(--surface);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
 .ovl{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;background:linear-gradient(135deg,#f5cf6a,#c9962b);color:#5a1f1c;cursor:pointer;text-align:center}
@@ -194,12 +195,12 @@ input{background:rgba(0,0,0,.18);color:var(--ink);border:1px solid var(--line);b
     <h1>Pass the <em>Nugget</em></h1>
     <p class="lead">Seal a photo or secret in gold and send it to a friend by username. They get one look, then it&rsquo;s gone.</p>
 
-    <div class="panel" id="authBox">
-      <input id="aUser" maxlength="16" placeholder="Username" autocapitalize="none" autocomplete="username" autocorrect="off" spellcheck="false" aria-label="Username">
-      <input id="aPin" maxlength="4" inputmode="numeric" pattern="[0-9]*" type="password" placeholder="4-digit PIN" autocomplete="current-password" aria-label="4-digit PIN">
-      <div class="snap"><button class="btn" id="aIn" type="button">Sign in</button><button class="btn alt" id="aUp" type="button">Create account</button></div>
+    <form class="panel" id="authBox" autocomplete="on">
+      <input id="aUser" name="username" maxlength="16" placeholder="Username" autocapitalize="none" autocomplete="username" autocorrect="off" spellcheck="false" aria-label="Username">
+      <input id="aPin" name="password" maxlength="4" inputmode="numeric" pattern="[0-9]*" type="password" placeholder="4-digit PIN" autocomplete="current-password" aria-label="4-digit PIN">
+      <div class="snap"><button class="btn" id="aIn" type="submit">Sign in</button><button class="btn alt" id="aUp" type="button">Create account</button></div>
       <p class="err" id="aErr" role="alert"></p>
-    </div>
+    </form>
 
     <div class="panel" id="meBox" hidden>
       <div class="me">Signed in as <b id="meName"></b> <button class="ghost" id="aOut" type="button">Log out</button></div>
@@ -234,7 +235,7 @@ input{background:rgba(0,0,0,.18);color:var(--ink);border:1px solid var(--line);b
       <input id="sTxt" maxlength="60" autocomplete="off" placeholder="Add a caption or secret message" aria-label="Caption or secret message">
       <div class="snap"><button class="btn alt sm" id="sPrev" type="button">👁 Preview</button><button class="btn" id="sSend" type="button">Wrap it and send</button></div>
       <div class="snap" id="sSecs" aria-label="How long they can look"><button class="btn alt sm on" type="button" data-s="3">3s</button><button class="btn alt sm" type="button" data-s="8">8s</button><button class="btn alt sm" type="button" data-s="15">15s</button><button class="btn alt sm" type="button" data-s="0">✋ Hold</button></div>
-      <div class="snap" id="sStyle" aria-label="Wrapper style"><button class="btn alt sm on" type="button" data-s="gold">✨ Gold</button><button class="btn alt sm" type="button" data-s="scratch">🪙 Scratch</button><button class="btn alt sm" type="button" data-s="lock">🔒 Lock</button></div>
+      <div class="snap" id="sStyle" aria-label="Wrapper style"><button class="btn alt sm on" type="button" data-s="gold">✨ Gold</button><button class="btn alt sm" type="button" data-s="scratch">🪙 Scratch</button><button class="btn alt sm" type="button" data-s="lock">🔒 Lock</button><button class="btn alt sm" type="button" data-s="gift">🎁 Gift</button><button class="btn alt sm" type="button" data-s="ice">🧊 Ice</button><button class="btn alt sm" type="button" data-s="balloon">🎈 Balloon</button><button class="btn alt sm" type="button" data-s="curtain">👆 Swipe</button></div>
       <input id="sQ" maxlength="60" autocomplete="off" placeholder="Optional question to unlock it" aria-label="Unlock question"><input id="sA" maxlength="40" autocomplete="off" placeholder="Answer (they must type it)" aria-label="Unlock answer">
       <p class="err" id="sErr" role="alert"></p>
       <button class="ghost" id="sBack" type="button">Back</button>
@@ -279,7 +280,7 @@ input{background:rgba(0,0,0,.18);color:var(--ink);border:1px solid var(--line);b
 </div>
 <div class="win" id="win" hidden><div class="tr">🏆</div><h2 id="winT">You win!</h2><button class="btn" id="again">Play again</button></div>
 <div class="drw" id="drw" hidden><canvas id="dc" width="640" height="640"></canvas><div class="snap" id="dCols"><button class="fr" type="button" data-c="#f5cf6a">🟡</button><button class="fr" type="button" data-c="#ff4d4d">🔴</button><button class="fr" type="button" data-c="#ffffff">⚪</button><button class="fr" type="button" data-c="#3b1f14">🟤</button></div><div class="snap"><button class="btn alt sm" id="dClr" type="button">Reset</button><button class="btn alt sm" id="dX" type="button">Cancel</button><button class="btn sm" id="dDone" type="button">Done</button></div></div>
-<div class="rbar" id="rbar" hidden><span>React:</span><button type="button">🔥</button><button type="button">😂</button><button type="button">😍</button><button type="button">😮</button><button type="button">💛</button></div>
+<div class="rbar" id="rbar" hidden><span>React:</span><button type="button">🔥</button><button type="button">😂</button><button type="button">😍</button><button type="button">😮</button><button type="button">💛</button><button type="button" id="rMore" aria-label="More emojis">➕</button><input id="rIn" hidden placeholder="Pick any emoji 😀" autocomplete="off" aria-label="Any emoji"></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -614,8 +615,19 @@ async function rpc(fn,args){
   if(!r.ok)throw new Error("net");
   return r.json();
 }
-function saveSess(x){sess=x;try{x?localStorage.setItem("nugget-session",JSON.stringify(x)):localStorage.removeItem("nugget-session")}catch(_){}}
-function loadSess(){try{const x=JSON.parse(localStorage.getItem("nugget-session")||"null");if(x&&x.token&&x.username)sess=x}catch(_){}}
+function saveSess(x){
+  sess=x;
+  try{x?localStorage.setItem("nugget-session",JSON.stringify(x)):localStorage.removeItem("nugget-session")}catch(_){}
+  try{document.cookie="nugget-session="+(x?encodeURIComponent(JSON.stringify(x)):"")+"; max-age="+(x?31536000:0)+"; path=/; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"")}catch(_){}
+  if(x){try{localStorage.setItem("nugget-user",x.username)}catch(_){}}
+}
+function loadSess(){
+  let x=null;
+  try{x=JSON.parse(localStorage.getItem("nugget-session")||"null")}catch(_){}
+  if(!x){try{const m=document.cookie.match(/(?:^|; )nugget-session=([^;]*)/);if(m&&m[1])x=JSON.parse(decodeURIComponent(m[1]))}catch(_){}}
+  if(x&&x.token&&x.username){sess=x;try{localStorage.setItem("nugget-session",JSON.stringify(x))}catch(_){}}
+  try{const u=localStorage.getItem("nugget-user");if(u&&!$("aUser").value)$("aUser").value=u}catch(_){}
+}
 function sErr(m){$("sErr").textContent=m||""}
 function aErr(m){$("aErr").textContent=m||""}
 function soloReset(){setPending("");$("sTxt").value="";$("sQ").value=$("sA").value="";sErr("")}
@@ -639,13 +651,17 @@ async function authGo(kind){
   }catch(_){aErr("Couldn’t reach the server. Check your internet.")}
   finally{$("aIn").disabled=$("aUp").disabled=false}
 }
-$("aIn").onclick=()=>authGo("in");
+$("authBox").onsubmit=e=>{e.preventDefault();authGo("in")};
 $("aUp").onclick=()=>authGo("up");
-$("aPin").addEventListener("keydown",e=>{if(e.key==="Enter")authGo("in")});
 $("aOut").onclick=async()=>{const t=sess&&sess.token;saveSess(null);paintAuth();if(t){try{await rpc("nugget_logout",{p_token:t})}catch(_){}}};
 function sessionExpired(){saveSess(null);paintAuth();show("home");aErr("Please sign in again.")}
 function ago(t){const m=Math.max(0,(Date.now()-new Date(t))/6e4|0);return m<1?"just now":m<60?m+"m ago":m<1440?(m/60|0)+"h ago":(m/1440|0)+"d ago"}
-let sentPrev=null;
+let sentPrev=null;const skip=new Set();let inboxItems=[],opening=false;
+function autoPlay(){
+  if(!sess||linkView||opening||previewing||document.hidden||!$("home").classList.contains("on"))return;
+  const it=[...inboxItems].reverse().find(x=>!x.q&&!skip.has(x.id));
+  if(it)unwrap(it.id,null,it);
+}
 async function refreshSent(){
   if(!sess)return;
   try{
@@ -672,10 +688,10 @@ async function refreshInbox(){
   try{
     const r=await rpc("nugget_inbox",{p_token:sess.token});
     if(r.error==="auth"){sessionExpired();return}
-    const box=$("inbox"),items=r.items||[];
+    const box=$("inbox"),items=r.items||[];inboxItems=items;
     if(!items.length){box.innerHTML='<p class="none">No Nuggets waiting. Your friends have gold to find! 🍫</p>';return}
-    box.innerHTML="";
-    items.forEach(it=>{
+    box.innerHTML="";setTimeout(autoPlay,0);
+    items.filter(it=>it.q||skip.has(it.id)).forEach(it=>{
       const row=document.createElement("div");row.className="item";
       const lab=document.createElement("span");lab.textContent="🍫 @"+it.from+" sent you a Nugget"+(it.q?" 🔐":"")+" · "+ago(it.at);
       const b=document.createElement("button");b.className="btn sm";b.type="button";b.textContent="Unwrap";
@@ -737,7 +753,9 @@ $("sSend").onclick=async()=>{
 function addGate(st,ph,done){
   ph.style.position="relative";const o=document.createElement("div");o.className="ovl";ph.append(o);
   const fin=()=>{o.classList.add("pop");setTimeout(()=>{o.remove();done()},350)};
-  if(st==="lock"){let k=0;o.innerHTML="<b>🔒</b><small>Tap the lock 3 times</small>";o.onclick=()=>{k++;o.firstChild.style.transform="rotate("+(k%2?-14:14)+"deg) scale(1.2)";if(k>=3)fin()}}
+  const TAP={lock:["🔒","Tap the lock 3 times",3],gift:["🎁","Tap to open your gift",1],ice:["🧊","Tap to crack the ice",5],balloon:["🎈","Pop it! Tap 4 times",4]};
+  if(TAP[st]){const[e,t,n]=TAP[st];let k=0;o.innerHTML="<b>"+e+"</b><small>"+t+"</small>";o.onclick=()=>{k++;o.firstChild.style.transform="rotate("+(k%2?-14:14)+"deg) scale("+(1+k*.14)+")";try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}if(k>=n)fin()}}
+  else if(st==="curtain"){let y=null;o.style.touchAction="none";o.innerHTML="<b>👆</b><small>Swipe up to open</small>";o.onpointerdown=e=>{y=e.clientY};o.onpointermove=e=>{if(y===null)return;const d=y-e.clientY;o.style.transform="translateY("+(-Math.max(0,d))+"px)";if(d>90){y=null;fin()}};o.onpointerup=o.onpointercancel=()=>{y=null;o.style.transform=""}}
   else{
     o.style.background="none";const c=document.createElement("canvas");c.width=ph.clientWidth;c.height=ph.clientHeight;o.append(c);
     const x=c.getContext("2d"),g=x.createLinearGradient(0,0,c.width,c.height);g.addColorStop(0,"#f5cf6a");g.addColorStop(1,"#c9962b");
@@ -748,23 +766,29 @@ function addGate(st,ph,done){
   }
 }
 let rT=0;
-function showReact(id){const bar=$("rbar");bar.hidden=false;clearTimeout(rT);rT=setTimeout(()=>bar.hidden=true,12000);
-  [...bar.querySelectorAll("button")].forEach(b=>b.onclick=async()=>{bar.hidden=true;clearTimeout(rT);try{await rpc("nugget_react",{p_token:sess.token,p_id:id,p_emoji:b.textContent});toast("Sent "+b.textContent)}catch(_){}})}
+let rId="";
+async function sendReact(em){const id=rId;if(!id||!sess)return;rId="";$("rbar").hidden=true;$("rIn").hidden=true;$("rIn").value="";$("rIn").blur();try{await rpc("nugget_react",{p_token:sess.token,p_id:id,p_emoji:em});toast("Sent "+em)}catch(_){}}
+function showReact(id){rId=id;$("rbar").hidden=false;$("rIn").hidden=true;$("rIn").value=""}
+$("rbar").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="rMore"){$("rIn").hidden=false;$("rIn").focus();return}sendReact(b.textContent)};
+$("rIn").oninput=()=>{const v=$("rIn").value,g=(window.Intl&&Intl.Segmenter)?[...new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(v)].map(x=>x.segment):Array.from(v),e=g.find(x=>/\p{Extended_Pictographic}/u.test(x));if(e)sendReact(e);else $("rIn").value=""};
 async function unwrap(id,btn,it){
+  if(opening)return;opening=true;btn=btn||{};try{await unwrapI(id,btn,it)}finally{opening=false}
+}
+async function unwrapI(id,btn,it){
   if(!sess||linkView)return;
   let ans="";if(it&&it.q){ans=prompt("🔐 "+it.q)||"";if(!ans.trim())return}
   btn.disabled=true;
   let r;
-  try{r=await rpc("nugget_open",{p_token:sess.token,p_id:id,p_answer:ans})}catch(_){btn.disabled=false;toast("Couldn’t reach the server.");return}
+  try{r=await rpc("nugget_open",{p_token:sess.token,p_id:id,p_answer:ans})}catch(_){btn.disabled=false;skip.add(id);toast("Couldn’t reach the server.");return}
   if(r.error==="auth"){sessionExpired();return}
   if(r.error==="wrong"){toast("Wrong answer. Try again!");btn.disabled=false;return}
-  if(r.error){toast("That Nugget is already gone.");refreshInbox();return}
+  if(r.error){skip.add(id);toast("That Nugget is already gone.");refreshInbox();return}
   playNugget({t:r.caption||"",i:r.img||"",from:r.from,secs:r.secs,id:r.id,style:r.style});
 }
 function playNugget(p){
   const v=$("viewer"),card=$("polo"),ph=$("ph"),hasImg=!!p.i;
   linkView=true;previewing=false;holdMode=p.secs===0;held=false;lastId=p.id;card.style.filter=holdMode?"blur(24px)":"";
-  const SEC=holdMode?15:(p.secs||8);gate=!holdMode&&(p.style==="scratch"||p.style==="lock");
+  const SEC=holdMode?15:(p.secs||8);gate=!holdMode&&!!p.style&&p.style!=="gold";
   v.getAnimations().forEach(a=>a.cancel());card.getAnimations().forEach(a=>a.cancel());
   $("vav").textContent=(p.from||"?").charAt(0).toUpperCase();$("vnm").textContent="@"+p.from;$("vsm").textContent="· for you";
   $("vmeta").textContent="Disappears after viewing · tap to close";
@@ -776,6 +800,7 @@ function playNugget(p){
   let n=SEC;$("cnt").textContent=holdMode?"✋":n;
   v.hidden=false;
   if(holdMode||gate){$("vmeta").textContent=holdMode?"Press and hold to look. Let go and it’s gone.":"Open the wrapper, then you get "+SEC+" seconds.";holdStart=()=>{if(held||!linkView)return;held=true;card.style.filter="";fg.style.animation="";clearInterval(linkTick);linkTick=setInterval(()=>{n--;$("cnt").textContent=Math.max(n,0);if(n<=0)dissolveLink()},1000)};fg.style.animation="none"}
+  showReact(p.id);
   if(gate)addGate(p.style,ph,()=>{gate=false;holdStart&&holdStart()});
   card.animate([{transform:"translateY(60px) scale(.5) rotate(-10deg)",opacity:0},{transform:"translate(0,0) scale(1.07) rotate(2deg)",opacity:1,offset:.7},{transform:"translate(0,0) scale(1) rotate(-2deg)",opacity:1}],{duration:RM?1:850,easing:"cubic-bezier(.2,.9,.3,1)",fill:"forwards"});
   burst(innerWidth/2,innerHeight/2,18);
@@ -792,7 +817,7 @@ function dissolveLink(){
   v.animate([{opacity:1},{opacity:0}],{duration:RM?1:850,fill:"forwards"});
   a.onfinish=()=>{
     v.hidden=true;$("phImg").removeAttribute("src");$("phTx").textContent="";$("cap").textContent="";
-    $("ph").querySelectorAll(".ovl").forEach(x=>x.remove());gate=false;$("polo").style.filter="";toast("Gone! ✨");refreshInbox();if(lastId){showReact(lastId)}
+    $("ph").querySelectorAll(".ovl").forEach(x=>x.remove());gate=false;$("polo").style.filter="";toast("Gone! ✨");$("rbar").hidden=true;rId="";setTimeout(refreshInbox,400);
   };
 }
 
