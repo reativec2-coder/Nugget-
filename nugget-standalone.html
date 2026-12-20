@@ -183,10 +183,22 @@ input{background:rgba(0,0,0,.18);color:var(--ink);border:1px solid var(--line);b
 .drw{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}.drw canvas{width:min(92vw,58vh);aspect-ratio:1;touch-action:none;border-radius:12px;border:2px solid var(--gold)}
 .meRow{border-color:var(--gold2)!important}
 .inbox .none{color:var(--muted);font-size:14px;margin:0}
+#splash{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 40%,var(--bg2),var(--bg));cursor:pointer}
+.sp-foil{position:relative;width:min(74vw,300px);aspect-ratio:1;perspective:900px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.sp-f{position:absolute;inset:0;backface-visibility:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 90L110 120L150 60L300 70M20 200L120 160L150 150L290 210M60 300L130 220L150 150L240 300M0 40L150 150L300 20M150 0L150 150M60 120L90 260M240 90L210 250M0 250L90 215M210 130L300 150' stroke='rgba%28255%2C255%2C255%2C.45%29' stroke-width='1.6'/%3E%3Cpath d='M3 93L113 123L153 63M23 203L123 163M63 303L133 223M153 3L153 153M3 43L153 153L303 23M243 93L213 253' stroke='rgba%2860%2C45%2C5%2C.4%29' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E") center/100% 100%,linear-gradient(135deg,#cdb85c,#9d8a36 38%,#e6d482 58%,#a8933f 80%,#d9c66e)}
+.sp-f.t{clip-path:polygon(0 0,100% 0,50% 50%);transform-origin:50% 0}.sp-f.r{clip-path:polygon(100% 0,100% 100%,50% 50%);transform-origin:100% 50%}
+.sp-f.b{clip-path:polygon(0 100%,100% 100%,50% 50%);transform-origin:50% 100%}.sp-f.l{clip-path:polygon(0 0,0 100%,50% 50%);transform-origin:0 50%}
+.sp-choc{position:absolute;inset:8%;display:grid;place-items:center;font-size:clamp(90px,28vw,130px);opacity:0;filter:drop-shadow(0 0 26px #f5cf6a)}
+.sp-label{position:absolute;left:24%;right:24%;top:20%;bottom:20%;display:flex;flex-direction:column;border:2px solid #5a1f1c;background:rgba(235,215,120,.3)}
+.sp-label i{flex:1;background:repeating-linear-gradient(60deg,transparent 0 9px,rgba(90,31,28,.45) 9px 10px),repeating-linear-gradient(-60deg,transparent 0 9px,rgba(90,31,28,.45) 9px 10px)}
+.sp-label b{padding:8px 4px;border-top:2px solid #5a1f1c;border-bottom:2px solid #5a1f1c;font:400 clamp(16px,5vw,22px) "Alfa Slab One",Georgia,serif;color:#5a1f1c;letter-spacing:2px;text-align:center;background:rgba(246,231,193,.6)}
+#splash h2{margin:0;font:400 36px "Alfa Slab One",Georgia,serif;color:var(--gold2)}#splash small{color:var(--muted)}
+.sp-spark{position:fixed;width:8px;height:8px;border-radius:50%;background:#f5cf6a;pointer-events:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 </head>
 <body>
+<div id="splash" role="presentation"><div class="sp-foil"><div class="sp-choc">🍫</div><div class="sp-f t"></div><div class="sp-f r"></div><div class="sp-f b"></div><div class="sp-f l"></div><div class="sp-label"><i></i><b>NUGGET</b><i></i></div></div><h2>Nugget</h2><small>Tap to skip</small></div>
 <div id="dust" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div>
 <div class="app">
   <div class="top"><div class="logo">Nugget</div><div class="tag" id="tag" hidden>Room <b id="codeTag"></b><button class="ghost" id="leave">Leave</button></div></div>
@@ -658,7 +670,7 @@ function sessionExpired(){saveSess(null);paintAuth();show("home");aErr("Please s
 function ago(t){const m=Math.max(0,(Date.now()-new Date(t))/6e4|0);return m<1?"just now":m<60?m+"m ago":m<1440?(m/60|0)+"h ago":(m/1440|0)+"d ago"}
 let sentPrev=null;const skip=new Set();let inboxItems=[],opening=false;
 function autoPlay(){
-  if(!sess||linkView||opening||previewing||document.hidden||!$("home").classList.contains("on"))return;
+  if(!sess||splashOn||linkView||opening||previewing||document.hidden||!$("home").classList.contains("on"))return;
   const it=[...inboxItems].reverse().find(x=>!x.q&&!skip.has(x.id));
   if(it)unwrap(it.id,null,it);
 }
@@ -821,6 +833,25 @@ function dissolveLink(){
   };
 }
 
+let splashOn=true;
+(function(){
+  const sp=$("splash"),foil=sp.querySelector(".sp-foil");let done=false;
+  const end=()=>{if(done)return;done=true;const a=sp.animate([{opacity:1},{opacity:0}],{duration:RM?1:450,fill:"forwards"});a.onfinish=()=>{sp.remove();splashOn=false;refreshInbox()}};
+  sp.onclick=end;
+  if(RM){setTimeout(end,900);return}
+  const T=(ms,f)=>setTimeout(()=>{if(!done)f()},ms);
+  function spark(x,y){for(let i=0;i<24;i++){const d=document.createElement("i");d.className="sp-spark";d.style.left=x+"px";d.style.top=y+"px";sp.append(d);const a=Math.random()*6.28,L=70+Math.random()*110;d.animate([{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(calc(-50% + "+Math.cos(a)*L+"px),calc(-50% + "+Math.sin(a)*L+"px)) scale(0)",opacity:0}],{duration:900,easing:"ease-out"}).onfinish=()=>d.remove()}}
+  foil.animate([{transform:"translateY(-140px) rotate(-14deg) scale(.6)",opacity:0},{transform:"none",opacity:1}],{duration:750,easing:"cubic-bezier(.2,1.1,.3,1)",fill:"both"});
+  T(800,()=>foil.animate([{transform:"rotate(0)"},{transform:"rotate(-4deg) scale(1.03)"},{transform:"rotate(4deg) scale(1.03)"},{transform:"rotate(-3deg)"},{transform:"rotate(3deg)"},{transform:"none"}],{duration:800}));
+  T(1700,()=>{
+    foil.querySelector(".sp-label").animate([{opacity:1},{opacity:0}],{duration:250,fill:"forwards"});
+    const R={t:"rotateX(-105deg)",b:"rotateX(105deg)",l:"rotateY(105deg)",r:"rotateY(-105deg)"};
+    [...foil.querySelectorAll(".sp-f")].forEach((f,i)=>f.animate([{transform:"none",opacity:1},{transform:R[f.className.split(" ")[1]],opacity:0}],{duration:800,delay:i*80,easing:"ease-in-out",fill:"forwards"}));
+    foil.querySelector(".sp-choc").animate([{opacity:0,transform:"scale(.4) rotate(-20deg)"},{opacity:1,transform:"scale(1.15) rotate(4deg)",offset:.7},{opacity:1,transform:"none"}],{duration:900,delay:250,easing:"cubic-bezier(.2,1,.3,1)",fill:"forwards"});
+    const r=foil.getBoundingClientRect();T(600,()=>spark(r.left+r.width/2,r.top+r.height/2));
+  });
+  T(3400,end);
+})();
 if(typeof Peer==="undefined")err("Couldn\u2019t load the connection library. Check your internet.");
 else{err("");$("create").disabled=false;$("joinBtn").disabled=false}
 loadSess();paintAuth();
